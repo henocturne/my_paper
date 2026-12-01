@@ -151,19 +151,30 @@
                 ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
         }
 
+        function pageNotes() {
+            return notes.filter(function(note) {
+                return String(note.label || '').trim() === pageTitle;
+            });
+        }
+
+        function noteCreatedAt(note) {
+            return note.createdAt || note.updatedAt || 0;
+        }
+
         function updateBadge() {
             if (!badge) return;
-            if (notes.length > 0) {
+            var count = pageNotes().length;
+            if (count > 0) {
                 badge.hidden = false;
-                badge.textContent = notes.length > 99 ? '99+' : String(notes.length);
+                badge.textContent = count > 99 ? '99+' : String(count);
             } else {
                 badge.hidden = true;
             }
         }
 
         function sortedNotes() {
-            return notes.slice().sort(function(a, b) {
-                return (b.updatedAt || 0) - (a.updatedAt || 0);
+            return pageNotes().sort(function(a, b) {
+                return noteCreatedAt(b) - noteCreatedAt(a);
             });
         }
 
@@ -175,8 +186,7 @@
                 id: draft.id,
                 label: draft.label,
                 text: text,
-                createdAt: draft.createdAt,
-                updatedAt: Date.now()
+                createdAt: draft.createdAt
             });
             saveNotes();
             draft = null;
@@ -187,7 +197,6 @@
             var text = (value || '').trim();
             if (!text) return false;
             note.text = text;
-            note.updatedAt = Date.now();
             saveNotes();
             editingId = null;
             return true;
@@ -218,7 +227,7 @@
 
             var time = document.createElement('span');
             time.className = 'note-time';
-            time.textContent = isDraft ? '新建' : formatTime(note.updatedAt);
+            time.textContent = isDraft ? '新建' : formatTime(noteCreatedAt(note));
             head.appendChild(time);
 
             var actions = document.createElement('div');
@@ -351,8 +360,7 @@
                     id: uid(),
                     label: pageTitle,
                     text: '',
-                    createdAt: Date.now(),
-                    updatedAt: Date.now()
+                    createdAt: Date.now()
                 };
             }
             focusNext = true;
