@@ -15,4 +15,5 @@ tags:
   - "Mean-Field Limit" 
   - "Over-parametrization" 
 pdf: "/pdf/Disentangling feature and lazy training in deep neural networks.pdf"
-draft: false ---
+draft: false 
+---
