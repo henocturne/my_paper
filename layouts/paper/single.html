@@ -72,17 +72,9 @@
         </button>
     </nav>
 
-    {{- /* === Citation tab: citation.md + abstract.md === */ -}}
+    {{- /* === Abstract tab: abstract.md === */ -}}
     <div class="tab-content active" id="tab-citation">
-        {{- $cite := .Resources.GetMatch "citation.md" -}}
         {{- $abstract := .Resources.GetMatch "abstract.md" -}}
-        {{ if $cite }}
-        <div class="citation-block">{{ $cite.RawContent | $.Page.RenderString }}</div>
-        {{ else }}
-        <div class="citation-block">
-            <p>{{ delimit .Params.authors ", " }} ({{ with .Date }}{{ .Format "2006" }}{{ end }}). <em>{{ $.Title }}</em>. {{ with $.Params.venue }}{{ . }}{{ end }}.</p>
-        </div>
-        {{ end }}
         {{ if $abstract }}
         <h3 style="margin-bottom:12px;font-size:1.1rem;">摘要</h3>
         <div class="citation-block" style="background:var(--bg-card);">
@@ -93,6 +85,8 @@
         <div class="citation-block" style="background:var(--bg-card);">
             <p>{{ .Params.abstract | markdownify }}</p>
         </div>
+        {{ else }}
+        <p style="color:var(--text-muted);">摘要待补充。</p>
         {{ end }}
     </div>
 
